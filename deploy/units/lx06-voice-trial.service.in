@@ -1,0 +1,48 @@
+[Unit]
+Description=LX06 continuous conversations with Hermes Voice and local SenseVoice Small
+After=lx06-hermes.service network-online.target
+Wants=lx06-hermes.service
+StartLimitIntervalSec=300
+StartLimitBurst=3
+
+[Service]
+Environment=LX06_HOST=@@HOST@@
+Type=simple
+DynamicUser=yes
+User=lx06trial
+RuntimeDirectory=lx06-voice-trial
+RuntimeDirectoryMode=0755
+Restart=on-failure
+RestartSec=12
+WorkingDirectory=/opt/lx06-voice-trial
+Environment=HOME=/tmp
+Environment=TZ=Asia/Shanghai
+Environment=HERMES_HOME=/tmp/hermes
+Environment=OMP_NUM_THREADS=4
+Environment=HF_HUB_OFFLINE=1
+Environment=HF_HUB_DISABLE_TELEMETRY=1
+LoadCredentialEncrypted=speaker.key:/etc/lx06-bridge/speaker.key.cred
+BindReadOnlyPaths=@@PYTHON@@:/opt/lx06-runtime/python
+BindReadOnlyPaths=@@SITE@@:/opt/lx06-runtime/site
+BindReadOnlyPaths=@@AGENT@@:/opt/lx06-runtime/agent
+ExecStart=/usr/bin/env /opt/lx06-runtime/python/bin/python3 -I -B -u /opt/lx06-bridge/lx_native_trial.py
+PrivateTmp=yes
+TemporaryFileSystem=/tmp:rw,nosuid,nodev,size=120M,mode=1777
+UMask=0077
+NoNewPrivileges=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=tmpfs
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+RestrictSUIDSGID=yes
+CapabilityBoundingSet=
+LimitCORE=0
+TasksMax=180
+MemoryMax=2400M
+
+[Install]
+WantedBy=multi-user.target

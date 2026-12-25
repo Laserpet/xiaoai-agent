@@ -1,0 +1,47 @@
+[Unit]
+Description=Isolated Hermes voice session for LX06
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Environment=LX06_PERSONAL=0
+Type=simple
+DynamicUser=yes
+User=lx06hermes
+StateDirectory=lx06-hermes
+StateDirectoryMode=0700
+RuntimeDirectory=lx06-hermes
+RuntimeDirectoryMode=0755
+WorkingDirectory=/var/lib/lx06-hermes
+Environment=HOME=/tmp/lx06
+Environment=HERMES_HOME=/tmp/lx06/hermes
+Environment=TZ=Asia/Shanghai
+Environment=PYTHONUTF8=1
+LoadCredentialEncrypted=go.key:/etc/lx06-bridge/go.key.cred
+LoadCredentialEncrypted=history.key:/etc/lx06-bridge/history.key.cred
+ProtectHome=tmpfs
+BindReadOnlyPaths=@@PYTHON@@:/opt/lx06-runtime/python
+BindReadOnlyPaths=@@SITE@@:/opt/lx06-runtime/site
+BindReadOnlyPaths=@@AGENT@@:/opt/lx06-runtime/agent
+ExecStart=/usr/bin/env /opt/lx06-runtime/python/bin/python3 -I -u -B /opt/lx06-bridge/voice_hermes.py
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+RestrictSUIDSGID=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+LimitCORE=0
+MemoryMax=1G
+TasksMax=80
+
+[Install]
+WantedBy=multi-user.target

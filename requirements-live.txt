@@ -1,0 +1,4 @@
+# Ubuntu / CPython 3.14. Install in a separate target, not in the Hermes environment.
+aiortc==1.18.0
+av==19.1.0
+numpy==2.5.5

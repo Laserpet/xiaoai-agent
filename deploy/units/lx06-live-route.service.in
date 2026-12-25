@@ -1,0 +1,31 @@
+[Unit]
+Description=Isolated per-call LX06 Live UDP relay
+After=network-online.target mihomo.service
+
+[Service]
+Type=simple
+User=mhsvc
+RuntimeDirectory=lx06-live-route
+RuntimeDirectoryMode=0711
+Environment=LX06_ROUTE=example01
+ExecStart=/usr/bin/python3 -I -B -u /opt/lx06-bridge/lx_live_route.py
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=yes
+PrivateDevices=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+RestrictSUIDSGID=yes
+CapabilityBoundingSet=
+LimitCORE=0
+MemoryMax=160M
+
+[Install]
+WantedBy=multi-user.target

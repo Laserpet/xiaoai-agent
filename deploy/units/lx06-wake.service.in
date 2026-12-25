@@ -1,0 +1,37 @@
+[Unit]
+Description=Local Mandarin wake word on LX06
+After=network-online.target lx06-bridge.service
+BindsTo=lx06-bridge.service
+PartOf=lx06-bridge.service
+StartLimitIntervalSec=0
+
+[Service]
+Environment=LX06_HOST=@@HOST@@
+Type=simple
+DynamicUser=yes
+User=lx06wake
+WorkingDirectory=/opt/lx06-bridge
+LoadCredentialEncrypted=speaker.key:/etc/lx06-bridge/speaker.key.cred
+ExecStart=/usr/bin/python3 -I -B -u /opt/lx06-bridge/wake.py
+KillMode=mixed
+TimeoutStopSec=24
+Restart=on-failure
+RestartSec=40
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+RestrictSUIDSGID=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+LimitCORE=0
+
+[Install]
+WantedBy=lx06-bridge.service

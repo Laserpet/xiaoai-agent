@@ -1,0 +1,16 @@
+#!/bin/bash
+set -euo pipefail
+if [ "$#" -ne 1 ] || [[ ! $1 =~ ^([0-9A-Fa-f-]{36}|--check|--forget)$ ]]; then
+ echo 'Usage: sudo /opt/lx06-bridge/outlook-setup CLIENT-ID | --check | --forget'
+ exit 2
+fi
+if [ "$1" != --check ]; then
+ systemctl stop lx06-outlook
+ trap 'systemctl start lx06-outlook' EXIT
+fi
+systemd-run -q -P --wait --collect \
+ -p User=lx06outlook -p DynamicUser=yes -p StateDirectory=lx06-outlook -p StateDirectoryMode=0700 \
+ -p LoadCredentialEncrypted=cache.key:/etc/lx06-outlook/cache.key.cred \
+ -p UMask=0077 -p ProtectHome=yes -p ProtectSystem=strict -p PrivateTmp=yes \
+ -p PrivateDevices=yes -p NoNewPrivileges=yes -p LimitCORE=0 \
+ /usr/bin/python3 -I -B -u /opt/lx06-bridge/ms_login.py "$1"

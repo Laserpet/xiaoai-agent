@@ -1,0 +1,4 @@
+# Reference host runs Python 3.14. Install into /opt/lx06-voice-trial/site.
+sherpa-onnx==2.0.4
+opencc-python-reimplemented==0.1.7
+numpy==2.5.5

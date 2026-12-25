@@ -1,0 +1,32 @@
+[Unit]
+Description=Hermes GPT Live subscription offer exchange for LX06
+After=network-online.target
+
+[Service]
+Type=simple
+User=@@OWNER@@
+RuntimeDirectory=lx06-live
+RuntimeDirectoryMode=0755
+WorkingDirectory=@@HOME@@/.hermes/hermes-agent
+Environment=HERMES_HOME=@@HOME@@/.hermes
+ExecStart=@@LIVE_PY@@ -I -B -u /opt/lx06-bridge/lx_live_auth.py
+Restart=on-failure
+RestartSec=10
+UMask=0077
+NoNewPrivileges=yes
+PrivateDevices=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ReadWritePaths=@@HOME@@/.hermes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+RestrictSUIDSGID=yes
+CapabilityBoundingSet=
+LimitCORE=0
+MemoryMax=700M
+
+[Install]
+WantedBy=multi-user.target

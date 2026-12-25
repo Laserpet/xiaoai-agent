@@ -1,0 +1,38 @@
+[Unit]
+Description=Personal Hermes local LX06 announcements
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Environment=LX06_OWNER=@@OWNER@@
+Environment=LX06_HOST=@@HOST@@
+Type=simple
+DynamicUser=yes
+User=lx06announce
+RuntimeDirectory=lx06-announce
+RuntimeDirectoryMode=0755
+WorkingDirectory=/opt/lx06-bridge
+Environment=PYTHONUTF8=1
+LoadCredentialEncrypted=speaker.key:/etc/lx06-bridge/speaker.key.cred
+ExecStart=/usr/bin/python3 -I -B -u /opt/lx06-bridge/lx_announce.py
+Restart=always
+RestartSec=12
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+RestrictSUIDSGID=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+LimitCORE=0
+
+[Install]
+WantedBy=multi-user.target
